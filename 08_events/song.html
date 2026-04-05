@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Song Typing Effect</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      font-family: 'Courier New', monospace;
+    }
+
+    .box {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,255,200,0.4);
+      backdrop-filter: blur(10px);
+      width: 80%;
+      max-width: 700px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #00ffd5;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #00ffd5;
+    }
+
+    #lyrics {
+      white-space: pre-line;
+      color: #00ffcc;
+      font-size: 22px;
+      line-height: 1.6;
+      text-shadow: 0 0 5px #00ffcc;
+      min-height: 150px;
+    }
+
+    /* blinking cursor */
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 22px;
+      background: #00ffcc;
+      margin-left: 5px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🎵 Lyrics</h2>
+  <div id="lyrics"></div><span class="cursor"></span>
+</div>
+
+<script>
+const lyrics = [
+    "Sambhal ke rakha woh phool mera tu",
+    "meri shayri mai zaroor raha tu",
+    "jo aakhon mai pyarri si duniya basaayi",
+    "woh duniya bhi tha tu voh lamha bhi tha tu",
+    "haan, lagte the mujhko yh kisse satanne",
+    "deta na dil mera tujhko bhulane",
+    "adhoori se vaade, adhoori se raatein",
+    "ab hisse mai dakhil meri bas voh yaadien"
+];
+
+const delayBetweenLines = 500;
+const typingSpeed = 100;
+
+const lyricsDiv = document.getElementById("lyrics");
+
+function typeLine(line, callback) {
+  let i = 0;
+
+  let interval = setInterval(() => {
+    lyricsDiv.innerHTML += line[i];
+    i++;
+
+    if (i === line.length) {
+      clearInterval(interval);
+      lyricsDiv.innerHTML += "<br>";
+      setTimeout(callback, delayBetweenLines);
+    }
+  }, typingSpeed);
+}
+
+function startTyping(index = 0) {
+  if (index < lyrics.length) {
+    typeLine(lyrics[index], () => startTyping(index + 1));
+  }
+}
+
+setTimeout(() => startTyping(), 3000);
+</script>
+
+</body>
+</html>

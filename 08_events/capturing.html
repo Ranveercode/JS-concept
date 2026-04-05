@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Box inside box</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+}
+
+/* Parent container */
+.a{
+    position:relative;
+    width:300px;
+    height:300px;
+    background:red;
+}
+
+/* All inner boxes share same top-left */
+.b, .c, button{
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+/* Box styles */
+.b{
+    width:220px;
+    height:220px;
+    background:blue;
+}
+
+.c{
+    width:150px;
+    height:150px;
+    background:green;
+}
+
+/* Button styling */
+button{
+    padding:10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="a">
+    <div class="b">
+        <div class="c">
+            <button>Click me</button>
+        </div>
+    </div>
+</div>
+
+</body>
+<script>
+    let a =document.querySelector(".a");
+    let b =document.querySelector(".b");
+    let c =document.querySelector(".c");
+    let button = document.querySelector("button");
+
+    button.addEventListener("click",function(){
+        console.log("button clicked");
+        
+    });
+    a.addEventListener("click",function(){
+        console.log("a clicked");
+        
+    });
+    b.addEventListener("click",function(){
+        console.log("b clicked");
+        
+    });
+    c.addEventListener("click",function(){
+        console.log("c clicked");
+        
+    })
+</script>
+</html>

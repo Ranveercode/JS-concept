@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .hulu{
+            color: red;
+            background-color: pink;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        .first{
+            color: aqua;
+            background-color: blueviolet;
+        }
+    </style>
+</head>
+<body>
+    <h3>hii kese ho</h3>
+    <h1>hello kese ho!</h1>
+    <h2 class="first">hii virat bhaii</h2>
+    <p>hello</p>
+    <h4>lorem</h4>
+    <p>hello</p>
+    <h4>lorem</h4>
+    <p>hello</p>
+    <h4>lorem</h4>
+    <p>hello</p>
+    
+
+    
+</body>
+<script>
+
+    let h3= document.querySelector("h3");
+    h3.style.color="green";
+    h3.style.fontSize="40px"; // this  is the basic way to add css for a particular tag 
+
+    let h1=document.querySelector("h1");
+    h1.classList.add("hulu");// this is the method to add a class in tag where class is not used inside tag but when you havr to remove class the tag should must use class inside the tag and you can remove it by .classlist.remove();
+
+    let h2=document.querySelector("h2");
+    h2.classList.toggle("first")// jab class lagi hoti hai toh hata deta hai aur jab class nhi hoti toh laga deta hai
+
+    let p = document.querySelectorAll("p")
+    p.forEach(function(elem){
+        elem.style.fontSize="25px";
+    });
+</script>
+</html>

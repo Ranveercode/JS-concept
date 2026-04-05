@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:0;
+            padding: 0;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            box-sizing: border-box;
+        }
+        html,body{
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+        }
+        ul{
+            cursor: pointer;
+        }
+        .lt{
+            text-decoration: line-through;
+        }
+       
+    </style>
+</head>
+<body>
+    <ul>
+        <li>apple</li>
+        <li>guava</li>
+        <li>grapes</li>
+        <li>banana</li>
+        <li>mango</li>
+    </ul>
+    
+</body>
+<script>
+    let ul = document.querySelector("ul");
+    ul.addEventListener("click",function(dets){
+        // dets.target.style.textDecoration="line-through";
+        dets.target.classList.add("lt");    // if we use toggle instead of add it will add the line when it is not presnt and add remove the line when it is present dets.target.classList.toggle("li")
+        
+    });
+</script>
+</html>

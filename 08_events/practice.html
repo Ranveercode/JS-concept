@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body >
+    <h1>apple</h1>
+
+    <input type="input" placeholder="name">
+</body>
+
+<script>
+   
+    let h1 = document.querySelector("h1")
+    function dblclick(){
+        h1.style.color="red";
+    }
+     h1.addEventListener("click",dblclick)
+
+     
+    let  input = document.querySelector("input")
+    input.addEventListener("input", function(evt){
+       if(evt.data!==null){
+         console.log(evt.data);
+       }
+        
+    })
+       
+        
+     
+</script>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        small{
+            color: red;
+            font-size: 12px;
+        }
+        #hide{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <form action="">
+        <input id="name" type="text" placeholder="name">
+        <div id="hide">
+            <br><br>
+        <small >Your name should be greater than 2 charachters</small>
+        </div>
+        <br><br>
+        <input type="email" placeholder="email">
+        <br><br>
+        <input type="password" placeholder="password">
+        <br><br>
+        <select >
+            <option value="male">male</option>
+            <option value="female">female</option>
+            <option value="others">others</option>  
+        <br><br>
+        </select>
+        <br><br>
+        <textarea placeholder="tell us about you"></textarea>
+        <br><br>
+        <input type="submit">
+    </form>
+    
+</body>
+<script>
+    let nm = document.querySelector("#name");
+    let form = document.querySelector("form");
+    form.addEventListener("submit",function(dets){
+        dets.preventDefault();
+        // if(nm.value.length<=2){
+        //     document.querySelector("#hide").style.display="initial"
+        // }
+        // else{
+        //     document.querySelector("#hide").style.display="none"
+            
+        // }
+
+        const regex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+        regex.test();
+    })
+</script>
+</html>
