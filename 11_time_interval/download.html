@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Download Progress</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .container {
+      width: 400px;
+      text-align: center;
+    }
+
+    .progress-box {
+      width: 100%;
+      height: 25px;
+      background: #333;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00ff99, #00ccff);
+      border-radius: 20px;
+      transition: width 0.3s ease;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #00ccff;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    button:hover {
+      background: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Downloading...</h2>
+
+    <div class="progress-box">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <p id="percent">0%</p>
+
+    <button onclick="startDownload()">Start Download</button>
+  </div>
+
+  <script>
+    function startDownload(){
+        let count=0;
+        let progress=document.getElementById("progressBar");
+        let percent=document.getElementById("percent");
+        let download=document.querySelector("h2");
+        let interval=setInterval(function(){
+            if(count<=100){
+                count++;
+                progress.style.width=count+"%";
+                percent.textContent=count+"%";
+            }
+            else{
+                clearInterval(interval);
+                download.textContent="Downloaded";
+                percent.textContent="Download complete";
+            }
+        },50)
+    }
+
+    </script>
+
+</body>
+</html>
